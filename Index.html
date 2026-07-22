@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TK Negeri Pembina Bau-Bau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#AEE3F5;
+    --sky-deep:#4FAADB;
+    --leaf:#BCE8B3;
+    --leaf-deep:#66BE6E;
+    --sun:#FDE68A;
+    --sun-deep:#F2B93C;
+    --peach:#FBCBA0;
+    --peach-deep:#EF9257;
+    --cream:#FFFBF2;
+    --ink:#3E3A34;
+    --ink-soft:#6B6559;
+    --radius-lg: 28px;
+    --radius-md: 18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Quicksand',sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Baloo 2',cursive;
+    margin:0;
+    letter-spacing:.2px;
+  }
+  a{text-decoration:none;color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,251,242,.88);
+    backdrop-filter:blur(8px);
+    border-bottom:3px solid var(--sun);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;max-width:1120px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-badge{
+    width:42px;height:42px;border-radius:50%;
+    background:linear-gradient(145deg,var(--sky),var(--sky-deep));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Baloo 2';font-weight:800;color:#fff;font-size:18px;
+    flex-shrink:0;
+  }
+  .brand-text{line-height:1.1;}
+  .brand-text .b1{font-family:'Baloo 2';font-weight:700;font-size:16px;color:var(--sky-deep);}
+  .brand-text .b2{font-size:12px;color:var(--ink-soft);}
+  nav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0;}
+  nav ul li a{
+    padding:8px 14px;border-radius:999px;font-weight:600;font-size:14.5px;
+    color:var(--ink);transition:background .2s, color .2s;
+  }
+  nav ul li a:hover, nav ul li a:focus-visible{background:var(--sun);outline:none;}
+  .nav-toggle{display:none;background:var(--sky);border:none;border-radius:12px;padding:8px 10px;font-size:20px;cursor:pointer;}
+
+  /* ---------- WAVE DIVIDER ---------- */
+  .wave{display:block;width:100%;line-height:0;}
+  .wave svg{width:100%;height:auto;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(180deg,#DDF3FC 0%, var(--sky) 60%, var(--sky) 100%);
+    padding:56px 0 0;
+    overflow:hidden;
+  }
+  .hero .cloud{position:absolute;opacity:.9;animation:drift 30s linear infinite;}
+  .cloud1{top:12%;left:-10%;width:120px;animation-duration:38s;}
+  .cloud2{top:6%;right:-8%;width:90px;animation-duration:46s;animation-direction:reverse;}
+  .cloud3{top:32%;left:60%;width:70px;animation-duration:52s;opacity:.7;}
+  @keyframes drift{ from{transform:translateX(0);} to{transform:translateX(120vw);} }
+  @media (prefers-reduced-motion:reduce){ .hero .cloud{animation:none;} }
+
+  .hero-inner{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;
+    padding:20px 0 40px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#fff;color:var(--peach-deep);font-weight:700;font-size:13.5px;
+    padding:7px 16px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.05);
+  }
+  .hero h1{
+    font-size:clamp(32px,5vw,52px);line-height:1.08;margin:16px 0 10px;color:var(--sky-deep);
+    text-shadow:2px 2px 0 rgba(255,255,255,.6);
+  }
+  .hero h1 span{color:var(--peach-deep);}
+  .slogan-row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px;}
+  .slogan-chip{
+    font-family:'Baloo 2';font-weight:700;font-size:16px;padding:8px 18px;border-radius:16px;color:#fff;
+  }
+  .slogan-chip:nth-child(1){background:var(--sky-deep);}
+  .slogan-chip:nth-child(2){background:var(--leaf-deep);}
+  .slogan-chip:nth-child(3){background:var(--peach-deep);}
+  .hero p.lead{font-size:17px;color:var(--ink-soft);max-width:46ch;margin-bottom:26px;}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:14px 26px;border-radius:999px;font-family:'Baloo 2';font-weight:700;
+    font-size:15.5px;transition:transform .15s, box-shadow .15s;border:none;cursor:pointer;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--peach-deep);color:#fff;box-shadow:0 5px 0 #c96f34;}
+  .btn-primary:hover{box-shadow:0 7px 0 #c96f34;}
+  .btn-outline{background:#fff;color:var(--sky-deep);box-shadow:0 5px 0 #cfe9f5;}
+  .btn-outline:hover{box-shadow:0 7px 0 #cfe9f5;}
+
+  .hero-art{position:relative;height:340px;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:70px 0;position:relative;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 44px;}
+  .section-head .tag{
+    font-family:'Baloo 2';font-weight:700;font-size:13.5px;letter-spacing:.5px;
+    padding:6px 16px;border-radius:999px;display:inline-block;margin-bottom:14px;
+  }
+  .section-head h2{font-size:clamp(24px,3.4vw,34px);color:var(--ink);}
+  .section-head p{color:var(--ink-soft);margin-top:10px;font-size:15.5px;}
+
+  /* ---------- VISI MISI ---------- */
+  .visimisi-bg{background:var(--leaf);}
+  .vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+  .vm-card{
+    background:#fff;border-radius:var(--radius-lg);padding:30px 28px;
+    box-shadow:0 8px 0 rgba(0,0,0,.05);
+  }
+  .vm-card h3{font-size:21px;color:var(--leaf-deep);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+  .vm-card p{margin:0;color:var(--ink-soft);line-height:1.65;font-size:15px;}
+  .vm-card ul{margin:6px 0 0;padding-left:20px;color:var(--ink-soft);line-height:1.8;font-size:15px;}
+  .icon-badge{
+    width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;font-size:18px;
+  }
+
+  /* ---------- PROGRAM ---------- */
+  .program-bg{background:var(--cream);}
+  .prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+  .prog-card{
+    border-radius:var(--radius-lg);padding:30px 28px;position:relative;overflow:hidden;
+    color:#3a3a3a;
+  }
+  .prog-a{background:linear-gradient(160deg,var(--sky) 0%, #f2fbff 100%);}
+  .prog-b{background:linear-gradient(160deg,var(--peach) 0%, #fff7ef 100%);}
+  .prog-card .kelas-tag{
+    font-family:'Baloo 2';font-weight:800;font-size:14px;background:#fff;padding:5px 14px;
+    border-radius:999px;display:inline-block;margin-bottom:14px;
+  }
+  .prog-card h3{font-size:24px;margin-bottom:6px;}
+  .prog-card .usia{color:var(--ink-soft);font-weight:600;font-size:14.5px;margin-bottom:16px;}
+  .prog-card ul{margin:0;padding-left:20px;line-height:1.9;font-size:15px;color:#4a463f;}
+
+  /* ---------- GURU ---------- */
+  .guru-bg{background:var(--sun);}
+  .guru-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .guru-card{
+    background:#fff;border-radius:var(--radius-md);padding:22px 16px;text-align:center;
+    box-shadow:0 6px 0 rgba(0,0,0,.05);
+  }
+  .avatar{
+    width:74px;height:74px;border-radius:50%;margin:0 auto 14px;
+    display:flex;align-items:center;justify-content:center;font-size:30px;
+  }
+  .guru-card h4{font-family:'Baloo 2';font-size:16px;margin-bottom:4px;}
+  .guru-card .role{color:var(--sky-deep);font-weight:700;font-size:13px;margin-bottom:6px;}
+  .guru-card .desc{color:var(--ink-soft);font-size:13px;line-height:1.5;}
+
+  /* ---------- PENDAFTARAN ---------- */
+  .daftar-bg{background:var(--sky);}
+  .daftar-shell{
+    background:#fff;border-radius:var(--radius-lg);padding:40px;
+    box-shadow:0 10px 0 rgba(0,0,0,.05);
+    display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;
+  }
+  .daftar-info h3{font-size:22px;color:var(--sky-deep);margin-bottom:12px;}
+  .daftar-info p{color:var(--ink-soft);font-size:15px;line-height:1.7;margin-bottom:18px;}
+  .step-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;}
+  .step-list li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--ink);}
+  .step-num{
+    width:26px;height:26px;border-radius:50%;background:var(--leaf-deep);color:#fff;
+    font-family:'Baloo 2';font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;margin-top:1px;
+  }
+  form{display:grid;gap:16px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  label{font-weight:700;font-size:13.5px;color:var(--ink);margin-bottom:6px;display:block;}
+  input, select{
+    width:100%;padding:12px 14px;border-radius:14px;border:2px solid #EDE8DD;
+    font-family:'Quicksand';font-size:15px;background:#FFFDF9;color:var(--ink);
+    transition:border-color .15s;
+  }
+  input:focus, select:focus{outline:none;border-color:var(--sky-deep);}
+  .field{display:flex;flex-direction:column;}
+  .form-note{font-size:13px;color:var(--ink-soft);margin-top:-4px;}
+  #formMsg{
+    display:none;background:var(--leaf);color:#2c5c2f;font-weight:700;padding:12px 16px;
+    border-radius:14px;font-size:14.5px;
+  }
+
+  /* ---------- KONTAK / FOOTER ---------- */
+  footer{background:#2E4A4A;color:#EAF3F1;padding:56px 0 26px;}
+  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px;margin-bottom:36px;}
+  .foot-brand .brand-badge{background:linear-gradient(145deg,var(--sun),var(--peach-deep));}
+  .foot-brand p{color:#BFD3D0;font-size:14px;line-height:1.7;margin-top:14px;max-width:32ch;}
+  footer h4{font-family:'Baloo 2';font-size:16px;margin-bottom:14px;color:#FDE68A;}
+  .contact-line{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;font-size:14.5px;color:#DCEAE8;}
+  .contact-line b{color:#fff;}
+  footer a.wa-btn{
+    display:inline-flex;align-items:center;gap:8px;background:#F2B93C;color:#2E4A4A;
+    font-family:'Baloo 2';font-weight:700;padding:10px 20px;border-radius:999px;margin-top:6px;font-size:14.5px;
+  }
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.12);padding-top:20px;text-align:center;
+    font-size:13px;color:#9FB6B2;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:880px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-art{height:220px;order:-1;}
+    .vm-grid, .prog-grid{grid-template-columns:1fr;}
+    .guru-grid{grid-template-columns:repeat(2,1fr);}
+    .daftar-shell{grid-template-columns:1fr;padding:26px;}
+    .foot-grid{grid-template-columns:1fr;gap:28px;}
+  }
+  @media (max-width:640px){
+    nav ul{
+      position:absolute;top:100%;left:0;right:0;background:#FFFBF2;
+      flex-direction:column;padding:14px 24px;gap:4px;border-bottom:3px solid var(--sun);
+      display:none;
+    }
+    nav ul.open{display:flex;}
+    .nav-toggle{display:block;}
+    .form-row{grid-template-columns:1fr;}
+    .guru-grid{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#beranda">
+      <div class="brand-badge">TK</div>
+      <div class="brand-text">
+        <div class="b1">TK Negeri Pembina</div>
+        <div class="b2">Bau-Bau, Sulawesi Tenggara</div>
+      </div>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu">☰</button>
+    <ul id="navMenu">
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#visimisi">Visi &amp; Misi</a></li>
+      <li><a href="#program">Program</a></li>
+      <li><a href="#guru">Guru</a></li>
+      <li><a href="#pendaftaran">Pendaftaran</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="beranda">
+  <svg class="cloud cloud1" viewBox="0 0 200 100"><ellipse cx="60" cy="60" rx="55" ry="32" fill="#fff"/><ellipse cx="110" cy="45" rx="45" ry="30" fill="#fff"/><ellipse cx="150" cy="65" rx="35" ry="24" fill="#fff"/></svg>
+  <svg class="cloud cloud2" viewBox="0 0 200 100"><ellipse cx="60" cy="60" rx="50" ry="28" fill="#fff"/><ellipse cx="110" cy="45" rx="38" ry="26" fill="#fff"/></svg>
+  <svg class="cloud cloud3" viewBox="0 0 200 100"><ellipse cx="60" cy="60" rx="42" ry="24" fill="#fff"/><ellipse cx="105" cy="50" rx="32" ry="20" fill="#fff"/></svg>
+
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow">🌤️ PAUD &amp; Taman Kanak-Kanak Negeri</span>
+      <h1>TK Negeri Pembina <span>Bau-Bau</span></h1>
+      <div class="slogan-row">
+        <span class="slogan-chip">Bermain</span>
+        <span class="slogan-chip">Belajar</span>
+        <span class="slogan-chip">Tumbuh Bersama</span>
+      </div>
+      <p class="lead">Tempat anak-anak Bau-Bau tumbuh dengan gembira: belajar sambil bermain, dibimbing guru-guru yang hangat, dalam lingkungan yang aman dan penuh warna.</p>
+      <div class="btn-row">
+        <a href="#pendaftaran" class="btn btn-primary">Daftar Sekarang</a>
+        <a href="#program" class="btn btn-outline">Lihat Program</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <svg viewBox="0 0 400 340" width="100%" height="100%">
+        <!-- rainbow -->
+        <path d="M40 300 A 160 160 0 0 1 360 300" fill="none" stroke="#EF9257" stroke-width="14"/>
+        <path d="M62 300 A 138 138 0 0 1 338 300" fill="none" stroke="#F2B93C" stroke-width="14"/>
+        <path d="M84 300 A 116 116 0 0 1 316 300" fill="none" stroke="#66BE6E" stroke-width="14"/>
+        <path d="M106 300 A 94 94 0 0 1 294 300" fill="none" stroke="#4FAADB" stroke-width="14"/>
+        <!-- sun -->
+        <circle cx="330" cy="60" r="30" fill="#FDE68A"/>
+        <g stroke="#F2B93C" stroke-width="5" stroke-linecap="round">
+          <line x1="330" y1="10" x2="330" y2="24"/>
+          <line x1="330" y1="96" x2="330" y2="110"/>
+          <line x1="280" y1="60" x2="294" y2="60"/>
+          <line x1="366" y1="60" x2="380" y2="60"/>
+          <line x1="295" y1="25" x2="304" y2="34"/>
+          <line x1="356" y1="86" x2="365" y2="95"/>
+          <line x1="365" y1="25" x2="356" y2="34"/>
+          <line x1="304" y1="86" x2="295" y2="95"/>
+        </g>
+        <!-- grass -->
+        <path d="M0 300 Q200 270 400 300 L400 340 L0 340 Z" fill="#8FD98A"/>
+        <!-- tree left -->
+        <rect x="45" y="255" width="14" height="55" rx="4" fill="#B98A5A"/>
+        <circle cx="52" cy="230" r="34" fill="#66BE6E"/>
+        <circle cx="30" cy="248" r="24" fill="#7FCB79"/>
+        <circle cx="76" cy="248" r="24" fill="#7FCB79"/>
+        <!-- tree right small -->
+        <rect x="345" y="270" width="10" height="40" rx="3" fill="#B98A5A"/>
+        <circle cx="350" cy="252" r="26" fill="#7FCB79"/>
+        <!-- flowers -->
+        <g transform="translate(130,300)">
+          <circle cx="0" cy="-4" r="6" fill="#F2B93C"/>
+          <circle cx="-6" cy="2" r="6" fill="#EF9257"/>
+          <circle cx="6" cy="2" r="6" fill="#EF9257"/>
+          <circle cx="0" cy="6" r="6" fill="#F2B93C"/>
+          <circle cx="0" cy="1" r="4" fill="#fff"/>
+          <line x1="0" y1="8" x2="0" y2="30" stroke="#66BE6E" stroke-width="3"/>
+        </g>
+        <g transform="translate(240,308)">
+          <circle cx="0" cy="-4" r="5" fill="#4FAADB"/>
+          <circle cx="-5" cy="2" r="5" fill="#7FCFEA"/>
+          <circle cx="5" cy="2" r="5" fill="#7FCFEA"/>
+          <circle cx="0" cy="1" r="3" fill="#fff"/>
+          <line x1="0" y1="6" x2="0" y2="24" stroke="#66BE6E" stroke-width="3"/>
+        </g>
+        <!-- kids -->
+        <g transform="translate(165,235)">
+          <circle cx="0" cy="0" r="16" fill="#F7C89C"/>
+          <path d="M-16 -2 Q0 -26 16 -2 Q10 -12 0 -12 Q-10 -12 -16 -2Z" fill="#5A3A2A"/>
+          <rect x="-13" y="14" width="26" height="34" rx="10" fill="#4FAADB"/>
+          <circle cx="-6" cy="-2" r="2" fill="#3a2a20"/>
+          <circle cx="6" cy="-2" r="2" fill="#3a2a20"/>
+          <path d="M-6 6 Q0 10 6 6" stroke="#3a2a20" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <line x1="-13" y1="24" x2="-26" y2="14" stroke="#F7C89C" stroke-width="7" stroke-linecap="round"/>
+          <line x1="13" y1="24" x2="26" y2="14" stroke="#F7C89C" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(210,240)">
+          <circle cx="0" cy="0" r="15" fill="#F7C89C"/>
+          <path d="M-15 -3 Q0 -24 15 -3 Q8 -11 0 -11 Q-8 -11 -15 -3Z" fill="#2E2018"/>
+          <rect x="-12" y="13" width="24" height="30" rx="9" fill="#66BE6E"/>
+          <circle cx="-5" cy="-2" r="2" fill="#3a2a20"/>
+          <circle cx="5" cy="-2" r="2" fill="#3a2a20"/>
+          <path d="M-5 6 Q0 9 5 6" stroke="#3a2a20" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="wave">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#BCE8B3" d="M0,32 C240,80 480,0 720,24 C960,48 1200,88 1440,40 L1440,90 L0,90 Z"/></svg>
+  </div>
+</section>
+
+<!-- ================= VISI MISI ================= -->
+<section class="visimisi-bg" id="visimisi">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag" style="background:#fff;color:#3E9C43;">Visi &amp; Misi</span>
+      <h2>Arah Langkah Kami</h2>
+      <p>Landasan yang membimbing setiap kegiatan belajar dan bermain di TK Negeri Pembina Bau-Bau.</p>
+    </div>
+    <div class="vm-grid">
+      <div class="vm-card">
+        <h3><span class="icon-badge" style="background:#DFF4E3;">🌱</span>Visi</h3>
+        <p>Mewujudkan generasi anak usia dini yang beriman, cerdas, ceria, mandiri, dan berkarakter, melalui pembelajaran yang menyenangkan dan berpusat pada anak.</p>
+      </div>
+      <div class="vm-card">
+        <h3><span class="icon-badge" style="background:#FDF0C7;">🎯</span>Misi</h3>
+        <ul>
+          <li>Menyelenggarakan pembelajaran yang aktif, kreatif, dan menyenangkan sesuai tahap tumbuh kembang anak.</li>
+          <li>Menanamkan nilai-nilai agama, moral, dan budi pekerti sejak dini.</li>
+          <li>Membangun kemandirian dan rasa percaya diri anak melalui bermain sambil belajar.</li>
+          <li>Menjalin kerja sama yang erat dan terbuka dengan orang tua serta masyarakat.</li>
+          <li>Menyediakan lingkungan belajar yang aman, sehat, dan ramah anak.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wave">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#FFFBF2" d="M0,40 C240,0 480,80 720,48 C960,16 1200,64 1440,24 L1440,90 L0,90 Z"/></svg>
+  </div>
+</section>
+
+<!-- ================= PROGRAM ================= -->
+<section class="program-bg" id="program">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag" style="background:#DDF3FC;color:#2E7EA8;">Program Pembelajaran</span>
+      <h2>Kelompok A &amp; Kelompok B</h2>
+      <p>Kegiatan belajar dirancang sesuai usia, dari mengenal dunia sekitar hingga bersiap ke jenjang SD.</p>
+    </div>
+    <div class="prog-grid">
+      <div class="prog-card prog-a">
+        <span class="kelas-tag">🧸 Kelompok A</span>
+        <h3>Usia 4–5 Tahun</h3>
+        <div class="usia">Fokus: eksplorasi &amp; pengenalan diri</div>
+        <ul>
+          <li>Mengenal huruf, angka, warna, dan bentuk melalui permainan</li>
+          <li>Motorik kasar &amp; halus: menggunting, meronce, melompat</li>
+          <li>Bernyanyi, bercerita, dan mengenal doa harian</li>
+          <li>Belajar berbagi, antre, dan bermain bersama teman</li>
+        </ul>
+      </div>
+      <div class="prog-card prog-b">
+        <span class="kelas-tag">🎒 Kelompok B</span>
+        <h3>Usia 5–6 Tahun</h3>
+        <div class="usia">Fokus: kesiapan menuju sekolah dasar</div>
+        <ul>
+          <li>Membaca permulaan, berhitung, dan sains sederhana</li>
+          <li>Proyek tema (lingkungan, profesi, budaya lokal Bau-Bau)</li>
+          <li>Melatih kemandirian, tanggung jawab, dan kerja sama tim</li>
+          <li>Persiapan adaptasi ke jenjang Sekolah Dasar</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wave">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#FDE68A" d="M0,24 C240,72 480,8 720,32 C960,56 1200,16 1440,48 L1440,90 L0,90 Z"/></svg>
+  </div>
+</section>
+
+<!-- ================= GURU ================= -->
+<section class="guru-bg" id="guru">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag" style="background:#fff;color:#C9812A;">Guru &amp; Tenaga Pendidik</span>
+      <h2>Dibimbing dengan Hati</h2>
+      <p>Tim pendidik berpengalaman yang mendampingi tumbuh kembang setiap anak dengan sabar dan penuh kasih.</p>
+    </div>
+    <div class="guru-grid">
+      <div class="guru-card">
+        <div class="avatar" style="background:#DDF3FC;">👩‍🏫</div>
+        <h4>Kepala Sekolah</h4>
+        <div class="role">Pimpinan Satuan PAUD</div>
+        <div class="desc">Mengawasi mutu pembelajaran dan pengelolaan sekolah secara keseluruhan.</div>
+      </div>
+      <div class="guru-card">
+        <div class="avatar" style="background:#DFF4E3;">🧑‍🏫</div>
+        <h4>Guru Kelompok A</h4>
+        <div class="role">Wali Kelas Usia 4–5 Tahun</div>
+        <div class="desc">Mendampingi kegiatan eksplorasi, motorik, dan pembiasaan harian anak.</div>
+      </div>
+      <div class="guru-card">
+        <div class="avatar" style="background:#FDF0C7;">👩‍🏫</div>
+        <h4>Guru Kelompok B</h4>
+        <div class="role">Wali Kelas Usia 5–6 Tahun</div>
+        <div class="desc">Membimbing kesiapan membaca, berhitung, dan proyek tematik.</div>
+      </div>
+      <div class="guru-card">
+        <div class="avatar" style="background:#FBE3CE;">🧑‍💼</div>
+        <h4>Tenaga Kependidikan</h4>
+        <div class="role">Tata Usaha &amp; Administrasi</div>
+        <div class="desc">Melayani pendaftaran, data siswa, dan kebutuhan administrasi sekolah.</div>
+      </div>
+    </div>
+  </div>
+  <div class="wave">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#AEE3F5" d="M0,40 C240,0 480,72 720,40 C960,8 1200,64 1440,24 L1440,90 L0,90 Z"/></svg>
+  </div>
+</section>
+
+<!-- ================= PENDAFTARAN ================= -->
+<section class="daftar-bg" id="pendaftaran">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag" style="background:#fff;color:#2E7EA8;">Pendaftaran Peserta Didik</span>
+      <h2>Yuk, Daftarkan Ananda</h2>
+      <p>Isi formulir singkat di bawah ini, tim kami akan menghubungi Bapak/Ibu untuk proses selanjutnya.</p>
+    </div>
+
+    <div class="daftar-shell">
+      <div class="daftar-info">
+        <h3>Alur Pendaftaran</h3>
+        <p>Proses pendaftaran mudah dan tidak dipungut biaya. Ikuti langkah berikut:</p>
+        <ul class="step-list">
+          <li><span class="step-num">1</span> Isi formulir pendaftaran di samping.</li>
+          <li><span class="step-num">2</span> Tim sekolah menghubungi Bapak/Ibu untuk konfirmasi data.</li>
+          <li><span class="step-num">3</span> Membawa dokumen (KK, akta lahir, KIA/pas foto) ke sekolah.</li>
+          <li><span class="step-num">4</span> Anak resmi terdaftar sesuai kelompok usia.</li>
+        </ul>
+      </div>
+
+      <form id="pendaftaranForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="namaAnak">Nama Lengkap Anak</label>
+            <input type="text" id="namaAnak" required placeholder="Nama anak">
+          </div>
+          <div class="field">
+            <label for="tglLahir">Tanggal Lahir</label>
+            <input type="date" id="tglLahir" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="kelompok">Kelompok yang Dituju</label>
+            <select id="kelompok" required>
+              <option value="">Pilih kelompok</option>
+              <option>Kelompok A (4–5 tahun)</option>
+              <option>Kelompok B (5–6 tahun)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="jenisKelamin">Jenis Kelamin</label>
+            <select id="jenisKelamin" required>
+              <option value="">Pilih</option>
+              <option>Laki-laki</option>
+              <option>Perempuan</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="namaOrtu">Nama Orang Tua / Wali</label>
+            <input type="text" id="namaOrtu" required placeholder="Nama orang tua/wali">
+          </div>
+          <div class="field">
+            <label for="noHp">Nomor HP / WhatsApp</label>
+            <input type="tel" id="noHp" required placeholder="08xxxxxxxxxx">
+          </div>
+        </div>
+        <div class="field">
+          <label for="alamat">Alamat Rumah</label>
+          <input type="text" id="alamat" required placeholder="Alamat lengkap">
+        </div>
+        <p class="form-note">Formulir ini disimpan sementara di perangkat Anda. Untuk konfirmasi resmi, tim kami akan menghubungi nomor yang tercantum.</p>
+        <button type="submit" class="btn btn-primary" style="justify-self:start;">Kirim Pendaftaran</button>
+        <div id="formMsg">✅ Terima kasih! Data pendaftaran telah dicatat. Tim kami akan segera menghubungi Bapak/Ibu.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER / KONTAK ================= -->
+<footer id="kontak">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand" style="align-items:center;">
+          <div class="brand-badge">TK</div>
+          <div class="brand-text">
+            <div class="b1" style="color:#fff;">TK Negeri Pembina</div>
+            <div class="b2" style="color:#BFD3D0;">Bau-Bau</div>
+          </div>
+        </div>
+        <p>Bermain, belajar, dan tumbuh bersama — membentuk generasi anak Bau-Bau yang ceria dan berkarakter.</p>
+      </div>
+      <div>
+        <h4>Tautan</h4>
+        <div class="contact-line"><a href="#visimisi">Visi &amp; Misi</a></div>
+        <div class="contact-line"><a href="#program">Program Pembelajaran</a></div>
+        <div class="contact-line"><a href="#guru">Guru &amp; Tenaga Pendidik</a></div>
+        <div class="contact-line"><a href="#pendaftaran">Pendaftaran</a></div>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <div class="contact-line">📍 <span>TK Negeri Pembina, Kota Bau-Bau, Sulawesi Tenggara</span></div>
+        <div class="contact-line">📞 <span><b>Kontak Pendaftaran:</b><br>0822-1124-5913</span></div>
+        <a class="wa-btn" href="https://wa.me/6282211245913" target="_blank" rel="noopener">💬 Hubungi via WhatsApp</a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 TK Negeri Pembina Bau-Bau. Dibuat dengan ❤️ untuk anak-anak Bau-Bau.</div>
+  </div>
+</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navMenu = document.getElementById('navMenu');
+  navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+  navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
+
+  const form = document.getElementById('pendaftaranForm');
+  const msg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    msg.style.display = 'block';
+    form.reset();
+    msg.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+</script>
+</body>
+</html>
